@@ -8,9 +8,11 @@ Trabalho Final de Desenvolvimento Full-Stack, UNASP SP (ADS, 2026/2).
 
 | Camada | URL |
 |---|---|
-| Front-end (Firebase Hosting) | `https://SEU-PROJETO.web.app` ← **troque pela sua URL** |
-| Back-end (Render) | `https://SEU-BACKEND.onrender.com` ← **troque pela sua URL** |
-| Swagger | `https://SEU-BACKEND.onrender.com/swagger-ui.html` |
+| Front-end (Firebase Hosting) | https://taverna-da-brasa.web.app |
+| Back-end (Render) | https://comanda-digital-api-g5o6.onrender.com |
+| Swagger | https://comanda-digital-api-g5o6.onrender.com/swagger-ui.html |
+| Health check | https://comanda-digital-api-g5o6.onrender.com/actuator/health |
+| Repositório | https://github.com/Paulo-R1card0/Comanda-Digital-Taverna |
 | Banco | MySQL 8 gerenciado no Aiven |
 
 > ⏳ O plano gratuito do Render "dorme" após 15 min sem uso. Abra a URL do back-end e aguarde ~1 minuto antes de usar ou gravar o vídeo.
@@ -184,9 +186,9 @@ para o `index.html` e define cache (JS/CSS com hash: 1 ano; fotos `/imagens/**`:
 Para testar localmente antes, sem conta: `npm run firebase:emulador` e abra <http://localhost:5000>.
 
 **Publicação automática (opcional):** o workflow `.github/workflows/firebase-hosting.yml` publica a cada push na `main`
-que mexa no front-end. Ele só roda depois que você criar, no GitHub (*Settings → Secrets and variables → Actions*),
-a variável `FIREBASE_PROJECT_ID` e o segredo `FIREBASE_SERVICE_ACCOUNT` (JSON de uma conta de serviço com o papel
-*Firebase Hosting Admin*, gerado no Google Cloud Console). Sem a variável, o job é pulado.
+que mexa no front-end, no projeto `taverna-da-brasa` (definido em `frontend/.firebaserc`; pode ser trocado pela
+variável `FIREBASE_PROJECT_ID`). Ele precisa do segredo `FIREBASE_SERVICE_ACCOUNT` no GitHub
+(*Settings → Secrets and variables → Actions*): o JSON de uma conta de serviço com o papel *Firebase Hosting Admin*.
 
 ### 4. Liberar o front no CORS
 
