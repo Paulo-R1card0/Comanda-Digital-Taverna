@@ -1,11 +1,13 @@
 package br.unasp.comanda.service;
 
 import br.unasp.comanda.dto.DashboardDto;
+import br.unasp.comanda.dto.PageResponse;
 import br.unasp.comanda.model.FichaTecnica;
 import br.unasp.comanda.model.enums.StatusPedido;
 import br.unasp.comanda.repository.FichaTecnicaRepository;
 import br.unasp.comanda.repository.PedidoItemRepository;
 import br.unasp.comanda.repository.PedidoRepository;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -60,12 +62,12 @@ public class DashboardService {
     }
 
     /** RF-035: top 5 pratos mais vendidos no período. */
-    public List<DashboardDto.TopPrato> topPratos(LocalDate inicio, LocalDate fim) {
-        return ranking(inicio, fim).stream().limit(5).toList();
+    public PageResponse<DashboardDto.TopPrato> topPratos(LocalDate inicio, LocalDate fim, Pageable pageable) {
+        return PageResponse.of(ranking(inicio, fim).stream().limit(5).toList(), pageable);
     }
 
     /** RF-037: faturamento diário no período (dias sem venda aparecem com zero). */
-    public List<DashboardDto.VendaDia> vendasPorPeriodo(LocalDate inicio, LocalDate fim) {
+    public PageResponse<DashboardDto.VendaDia> vendasPorPeriodo(LocalDate inicio, LocalDate fim, Pageable pageable) {
         LocalDate de = inicio == null ? LocalDate.now().minusDays(6) : inicio;
         LocalDate ate = fim == null ? LocalDate.now() : fim;
         Map<LocalDate, BigDecimal[]> porDia = new TreeMap<>();
@@ -88,7 +90,7 @@ public class DashboardService {
                     : acc[0].divide(BigDecimal.valueOf(pedidos), 2, RoundingMode.HALF_UP);
             resultado.add(new DashboardDto.VendaDia(dia, acc[0].setScale(2, RoundingMode.HALF_UP), pedidos, ticket));
         });
-        return resultado;
+        return PageResponse.of(resultado, pageable);
     }
 
     // ------------------------------ Apoio ------------------------------

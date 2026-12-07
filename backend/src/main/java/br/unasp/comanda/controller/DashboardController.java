@@ -1,15 +1,18 @@
 package br.unasp.comanda.controller;
 
 import br.unasp.comanda.dto.DashboardDto;
+import br.unasp.comanda.dto.PageResponse;
 import br.unasp.comanda.service.DashboardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-import java.util.List;
 
 /** Dashboard (RF-034 a RF-037). */
 @RestController
@@ -32,17 +35,19 @@ public class DashboardController {
 
     @GetMapping("/top-pratos")
     @Operation(summary = "Top 5 pratos mais vendidos no período (padrão: últimos 30 dias)")
-    public List<DashboardDto.TopPrato> topPratos(
+    public PageResponse<DashboardDto.TopPrato> topPratos(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
-        return dashboardService.topPratos(inicio, fim);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
+            @ParameterObject @PageableDefault(size = 5) Pageable pageable) {
+        return dashboardService.topPratos(inicio, fim, pageable);
     }
 
     @GetMapping("/vendas")
     @Operation(summary = "Faturamento diário no período (padrão: últimos 7 dias)")
-    public List<DashboardDto.VendaDia> vendas(
+    public PageResponse<DashboardDto.VendaDia> vendas(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate inicio,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim) {
-        return dashboardService.vendasPorPeriodo(inicio, fim);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fim,
+            @ParameterObject @PageableDefault(size = 366) Pageable pageable) {
+        return dashboardService.vendasPorPeriodo(inicio, fim, pageable);
     }
 }

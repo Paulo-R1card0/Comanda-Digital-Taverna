@@ -230,7 +230,7 @@ Salve (o Render reinicia sozinho). Por fim, **atualize as URLs no topo deste REA
 | RN09 Só pratos ativos no cardápio | `PratoRepository.buscarCardapio` |
 | RN10 Email único (409) | `AuthService.registrar` / `UsuarioService` |
 
-**Não-funcionais:** BCrypt e nenhuma senha em resposta (RNF01) · JWT de 8h + `@PreAuthorize` (RNF02) · CORS por variável (RNF03) · Controller → Service → Repository (RNF04) · DTOs (RNF05) · `@RestControllerAdvice` (RNF06) · Flyway com `ddl-auto: none` (RNF07) · `Pageable` nas listagens (RNF08) · layout responsivo (RNF09) · barra de carregamento e toasts (RNF10) · Swagger (RNF11) · segredos por variável de ambiente (RNF12).
+**Não-funcionais:** BCrypt e nenhuma senha em resposta (RNF01) · JWT de 8h + `@PreAuthorize` (RNF02) · CORS por variável (RNF03) · Controller → Service → Repository (RNF04) · DTOs (RNF05) · `@RestControllerAdvice` (RNF06) · Flyway com `ddl-auto: none` (RNF07) · `Pageable` em todas as listagens, inclusive cotação, histórico de preços e gráficos do dashboard (RNF08) · layout responsivo (RNF09) · barra de carregamento e toasts (RNF10) · Swagger (RNF11) · segredos por variável de ambiente (RNF12).
 
 ## 🔌 Principais endpoints
 

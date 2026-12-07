@@ -1,6 +1,6 @@
 import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   Categoria, Compra, Cotacao, Custo, Ficha, FichaItemRequest, Fornecedor, FornecedorProduto, HistoricoPreco,
@@ -140,10 +140,15 @@ export class ApiService {
     return this.http.delete<void>(`${API}/admin/fornecedores/${fornecedorId}/produtos/${produtoId}`);
   }
   cotacao(ingredienteId: number) {
-    return this.http.get<Cotacao>(`${API}/admin/cotacao/${ingredienteId}`);
+    // RNF08: a API devolve as ofertas paginadas; a tela usa a lista da página.
+    return this.http
+      .get<Omit<Cotacao, 'ofertas'> & { ofertas: Page<Cotacao['ofertas'][number]> }>(`${API}/admin/cotacao/${ingredienteId}`)
+      .pipe(map((c): Cotacao => ({ ...c, ofertas: c.ofertas.content })));
   }
   historicoPrecos(ingredienteId: number) {
-    return this.http.get<HistoricoPreco[]>(`${API}/admin/cotacao/${ingredienteId}/historico`);
+    return this.http
+      .get<Page<HistoricoPreco>>(`${API}/admin/cotacao/${ingredienteId}/historico`)
+      .pipe(map((p) => p.content));
   }
   enviarCompra(id: number) {
     return this.http.patch<Compra>(`${API}/admin/compras/${id}/enviar`, {});
@@ -157,10 +162,14 @@ export class ApiService {
     return this.http.get<Resumo>(`${API}/admin/dashboard/resumo`, { params: params({ data }) });
   }
   topPratos(inicio: string, fim: string) {
-    return this.http.get<TopPrato[]>(`${API}/admin/dashboard/top-pratos`, { params: params({ inicio, fim }) });
+    return this.http
+      .get<Page<TopPrato>>(`${API}/admin/dashboard/top-pratos`, { params: params({ inicio, fim }) })
+      .pipe(map((p) => p.content));
   }
   vendas(inicio: string, fim: string) {
-    return this.http.get<VendaDia[]>(`${API}/admin/dashboard/vendas`, { params: params({ inicio, fim }) });
+    return this.http
+      .get<Page<VendaDia>>(`${API}/admin/dashboard/vendas`, { params: params({ inicio, fim }) })
+      .pipe(map((p) => p.content));
   }
 }
 

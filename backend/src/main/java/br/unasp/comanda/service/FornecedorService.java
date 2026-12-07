@@ -153,7 +153,7 @@ public class FornecedorService {
 
     // ------------------------------ Cotação (RF-023) e histórico (RF-026) ------------------------------
 
-    public FornecedorDto.CotacaoResponse cotacao(Long ingredienteId) {
+    public FornecedorDto.CotacaoResponse cotacao(Long ingredienteId, Pageable pageable) {
         Ingrediente ing = ingredienteService.obter(ingredienteId);
         List<FornecedorProduto> produtos = produtoRepository.buscarOfertas(ingredienteId, StatusRegistro.ATIVO);
         List<FornecedorProduto> ordenados = new ArrayList<>(produtos);
@@ -165,15 +165,15 @@ public class FornecedorService {
                     fp.getPreco(), fp.getUnidadeVenda(), precoPorUnidadePadrao(fp), i == 0));
         }
         return new FornecedorDto.CotacaoResponse(ing.getId(), ing.getNome(), ing.getUnidadePadrao(),
-                ing.getCustoUnitario(), ofertas);
+                ing.getCustoUnitario(), PageResponse.of(ofertas, pageable)); // "maisBarato" vale para a lista inteira
     }
 
-    public List<FornecedorDto.HistoricoPreco> historicoPrecos(Long ingredienteId) {
+    public PageResponse<FornecedorDto.HistoricoPreco> historicoPrecos(Long ingredienteId, Pageable pageable) {
         ingredienteService.obter(ingredienteId);
-        return historicoRepository.buscarPorIngrediente(ingredienteId).stream()
+        return PageResponse.of(historicoRepository.buscarPorIngrediente(ingredienteId).stream()
                 .map(h -> new FornecedorDto.HistoricoPreco(h.getFornecedor().getId(), h.getFornecedor().getRazaoSocial(),
                         h.getPrecoUnitario(), h.getCreatedAt()))
-                .toList();
+                .toList(), pageable);
     }
 
     // ------------------------------ Apoio ------------------------------

@@ -113,12 +113,15 @@ class ComandaApplicationTests {
                 .andExpect(jsonPath("$.totalElements").value(2));
         mvc.perform(get("/api/admin/estoque/movimentacoes").header("Authorization", admin)).andExpect(status().isOk());
         mvc.perform(get("/api/admin/dashboard/resumo").header("Authorization", admin)).andExpect(status().isOk());
-        mvc.perform(get("/api/admin/dashboard/top-pratos").header("Authorization", admin)).andExpect(status().isOk());
-        mvc.perform(get("/api/admin/dashboard/vendas").header("Authorization", admin)).andExpect(status().isOk());
+        mvc.perform(get("/api/admin/dashboard/top-pratos").header("Authorization", admin)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.size").value(5)).andExpect(jsonPath("$.content").isArray());
+        mvc.perform(get("/api/admin/dashboard/vendas").header("Authorization", admin)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").isNumber());
         mvc.perform(get("/api/admin/cotacao/1").header("Authorization", admin))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.ofertas[0].maisBarato").value(true));
-        mvc.perform(get("/api/admin/cotacao/1/historico").header("Authorization", admin)).andExpect(status().isOk());
+                .andExpect(jsonPath("$.ofertas.content[0].maisBarato").value(true));
+        mvc.perform(get("/api/admin/cotacao/1/historico").header("Authorization", admin)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.content").isArray());
         mvc.perform(get("/api/admin/fornecedores/1/produtos").header("Authorization", admin)).andExpect(status().isOk());
         mvc.perform(get("/api/admin/usuarios").header("Authorization", admin)).andExpect(status().isOk());
         mvc.perform(get("/api/admin/categorias").header("Authorization", admin)).andExpect(status().isOk());

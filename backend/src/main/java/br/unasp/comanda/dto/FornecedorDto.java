@@ -76,7 +76,7 @@ public final class FornecedorDto {
             String ingredienteNome,
             UnidadeMedida unidadePadrao,
             BigDecimal custoAtual,
-            List<Oferta> ofertas
+            PageResponse<Oferta> ofertas
     ) {
     }
 
