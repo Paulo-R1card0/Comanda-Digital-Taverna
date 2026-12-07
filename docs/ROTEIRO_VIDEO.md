@@ -1,6 +1,6 @@
 # Roteiro do vídeo pitch (5 minutos)
 
-Antes de gravar: abra a URL do back-end e espere responder (cold start, ~1 min no Render), confira se o MySQL do Aiven está ligado (*Power on*), abra o site no Firebase (`https://SEU-PROJETO.web.app`), deixe duas abas abertas (loja como cliente e painel como admin, em janela anônima) e ensaie com cronômetro.
+Antes de gravar: abra a URL do back-end (https://comanda-digital-api-g5o6.onrender.com/actuator/health) e espere responder (cold start, ~1 min no Render), confira se o MySQL do Aiven está ligado (*Power on*), abra o site no Firebase (https://taverna-da-brasa.web.app), deixe duas abas abertas (loja como cliente e painel como admin, em janela anônima) e ensaie com cronômetro.
 
 ## Parte 1 · Pitch com o sistema funcionando (3min30s)
 
