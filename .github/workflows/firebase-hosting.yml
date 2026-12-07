@@ -1,8 +1,7 @@
 # Publica o front-end (Angular) no Firebase Hosting — plano gratuito Spark.
-# Só roda depois de configurar no GitHub (Settings → Secrets and variables → Actions):
-#   - Variável FIREBASE_PROJECT_ID  = ID do projeto no Firebase (ex.: taverna-da-brasa-1a2b3)
-#   - Segredo  FIREBASE_SERVICE_ACCOUNT = JSON da conta de serviço com papel "Firebase Hosting Admin"
-# Sem a variável, o job é pulado (não quebra o CI).
+# Projeto Firebase: taverna-da-brasa (pode ser trocado pela variável FIREBASE_PROJECT_ID).
+# Requer no GitHub (Settings → Secrets and variables → Actions):
+#   - Segredo FIREBASE_SERVICE_ACCOUNT = JSON da conta de serviço com papel "Firebase Hosting Admin"
 name: Deploy Firebase Hosting
 
 on:
@@ -13,7 +12,6 @@ on:
 
 jobs:
   deploy:
-    if: ${{ vars.FIREBASE_PROJECT_ID != '' }}
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,6 +29,6 @@ jobs:
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID || 'taverna-da-brasa' }}
           entryPoint: frontend
           channelId: live
